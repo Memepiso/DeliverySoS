@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>Cotízame — Delivery SOS</title>
+  <title>Cotízame — DeliverySoS</title>
 
   <!-- Leaflet CSS (BSD-2-Clause) -->
   <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
@@ -60,36 +60,110 @@
       pointer-events: none;
     }
     .hero-logo {
-      width: 80px; height: 80px;
+      width: 80px;
+      height: 80px;
       border-radius: 50%;
       background: white;
       display: flex; align-items: center; justify-content: center;
-      margin: 0 auto 12px;
+      margin: 0;
       box-shadow: 0 0 0 4px rgba(14,165,233,0.3), 0 8px 24px rgba(0,0,0,0.3);
       overflow: hidden;
+      flex: 0 0 80px;
     }
     .hero-logo img { width: 90%; height: 90%; object-fit: contain; }
-    .hero-brand {
-      font-size: 0.72em;
-      font-weight: 800;
-      letter-spacing: 3px;
-      color: var(--blue);
-      text-transform: uppercase;
-      margin-bottom: 2px;
+    .hero-lockup {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      width: fit-content;
+      max-width: 100%;
+      margin: 0 auto;
+      position: relative;
+      z-index: 1;
     }
+    .hero-copy { min-width: 0; text-align: right; }
+    .hero-brand {
+      font-size: clamp(1.2em, 5vw, 1.65em);
+      font-weight: 900;
+      letter-spacing: 0.2px;
+      line-height: 1.1;
+      margin-bottom: 4px;
+      text-shadow: 0 2px 14px rgba(14,165,233,0.25);
+    }
+    .hero-brand .brand-delivery { color: var(--white); }
+    .hero-brand .brand-sos { color: var(--orange); }
     .hero-title {
-      font-size: 1.9em;
+      font-size: clamp(1.65em, 7vw, 2.2em);
       font-weight: 900;
       color: var(--white);
       line-height: 1.1;
+      margin-top: 5px;
     }
     .hero-title span { color: var(--orange); }
     .hero-sub {
-      font-size: 0.82em;
-      color: rgba(255,255,255,0.55);
-      margin-top: 6px;
-      font-weight: 600;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 30px;
+      margin: 16px auto 0;
+      padding: 5px 12px;
+      border: 1px solid rgba(255,255,255,0.16);
+      border-radius: 999px;
+      background: rgba(15,23,42,0.35);
+      color: rgba(255,255,255,0.9);
+      font-size: 0.76em;
+      font-weight: 700;
+      line-height: 1.3;
     }
+    .hero-sub[hidden] { display: none; }
+    .visitor-location-pin { color: var(--orange); }
+    .visitor-location-flag { font-size: 1.15em; }
+    .visitor-location-text:empty,
+    .visitor-location-flag:empty { display: none; }
+    .visitor-location-text:empty + .visitor-location-flag { display: none; }
+    .agenda-access-modal {
+      display: none;
+      position: fixed;
+      inset: 0;
+      z-index: 10000;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      background: rgba(15,23,42,0.72);
+    }
+    .agenda-access-modal.active { display: flex; }
+    .agenda-access-card {
+      width: min(100%, 420px);
+      padding: 22px;
+      border-radius: var(--radius);
+      background: white;
+      box-shadow: var(--shadow);
+    }
+    .agenda-access-card h2 { margin-bottom: 12px; }
+    .agenda-access-error {
+      display: none;
+      margin-bottom: 12px;
+      color: var(--red);
+      font-size: .85em;
+      font-weight: 800;
+    }
+    .agenda-access-error.show { display: block; }
+    .agenda-access-actions { display: flex; gap: 8px; margin-top: 12px; }
+    .agenda-access-button {
+      flex: 1;
+      border: 0;
+      border-radius: 12px;
+      padding: 12px;
+      background: var(--blue);
+      color: white;
+      font: 900 .9em 'Nunito', sans-serif;
+      cursor: pointer;
+    }
+    .agenda-access-button.secondary { background: var(--light); color: var(--mid); }
 
     /* ===========================
        MAIN CARD FLOAT
@@ -272,7 +346,7 @@
       text-transform: uppercase;
       margin-bottom: 6px;
     }
-    input[type=text], input[type=number], input[type=tel], textarea, select {
+    input[type=text], input[type=number], input[type=tel], input[type=password], textarea, select {
       width: 100%;
       padding: 13px 14px;
       border: 2px solid #e2e8f0;
@@ -582,27 +656,21 @@
 
 <!-- HERO -->
 <div class="hero">
-  <div class="hero-logo">
-    <!-- SVG fallback del logo Delivery SOS (colores del logo real) -->
-    <svg viewBox="0 0 100 100" width="70" height="70" xmlns="http://www.w3.org/2000/svg">
-      <path d="M50 8 C30 8 15 25 15 45 C15 60 25 72 38 78 L50 92 L62 78 C75 72 85 60 85 45 C85 25 70 8 50 8Z" fill="url(#hg)"/>
-      <defs>
-        <linearGradient id="hg" x1="0%" y1="0%" x2="100%" y2="100%">
-          <stop offset="0%" style="stop-color:#0ea5e9"/>
-          <stop offset="100%" style="stop-color:#f97316"/>
-        </linearGradient>
-      </defs>
-      <ellipse cx="50" cy="62" rx="18" ry="10" fill="rgba(255,255,255,0.2)"/>
-      <circle cx="50" cy="35" r="10" fill="white" opacity="0.9"/>
-      <rect x="35" y="50" width="30" height="18" rx="6" fill="white" opacity="0.85"/>
-      <circle cx="40" cy="72" r="5" fill="#0f172a" opacity="0.7"/>
-      <circle cx="60" cy="72" r="5" fill="#0f172a" opacity="0.7"/>
-    </svg>
+  <div class="hero-lockup">
+    <div class="hero-logo">
+      <img src="./modulos/moto-taxi/logo-delivery-sos.png" alt="Logo DeliverySoS">
+    </div>
+    <div class="hero-copy">
+      <div class="hero-brand" aria-label="DeliverySoS"><span class="brand-delivery">Delivery</span><span class="brand-sos">SoS</span></div>
+      <div class="hero-title">Cotiza<span>Me!</span></div>
+    </div>
   </div>
-  <div class="hero-brand">Delivery SOS · SPS</div>
-  <div class="hero-title">Cotiza tu<br><span>envío ahora</span></div>
-  <div class="hero-sub">San Pedro Sula, Honduras 🇭🇳</div>
-  <a href="./modulos/moto-taxi/index.html" style="display:inline-block;margin-top:10px;padding:8px 16px;border-radius:999px;background:#0ea5e9;color:#fff;font-weight:800;text-decoration:none;">🏍️ Módulo Moto Taxi</a>
+  <div class="hero-sub" id="visitor-location" aria-live="polite">
+    <span class="visitor-location-pin" aria-hidden="true">📍</span>
+    <span class="visitor-location-text">San Pedro Sula, Honduras, C.A.</span>
+    <span class="visitor-location-flag" aria-hidden="true">🇭🇳</span>
+  </div>
+  <a href="./modulos/moto-taxi/index.html" onclick="return abrirAccesoAgenda(event)" style="display:inline-block;margin-top:10px;padding:8px 16px;border-radius:999px;background:#0ea5e9;color:#fff;font-weight:800;text-decoration:none;">Agenda</a>
 </div>
 
 <!-- MAIN CONTENT -->
@@ -621,9 +689,8 @@
 
       <div class="svc-btn" onclick="selectService('mototaxi', this)">
         <div class="svc-icon">🛵</div>
-        <div class="svc-name">Moto Taxi<br>Mujer</div>
+        <div class="svc-name">Moto Taxi</div>
         <div class="svc-price-hint">desde L.60</div>
-        <div class="svc-badge">♀️</div>
       </div>
 
       <div class="svc-btn" onclick="selectService('tramites', this)">
@@ -694,10 +761,10 @@
     <!-- PANEL: MOTO TAXI -->
     <div id="panel-mototaxi" class="panel">
       <div class="input-wrap">
-        <label>Número de pasajeras</label>
+        <label>Número de pasajeros</label>
         <select id="mt-pasajeras">
-          <option value="1">1 pasajera</option>
-          <option value="2">2 pasajeras (+L.30)</option>
+        <option value="1">1 persona</option>
+        <option value="2">2 personas (+L.30)</option>
         </select>
       </div>
     </div>
@@ -802,7 +869,7 @@
   <div class="footer">
     Tecnología libre: <a href="https://leafletjs.com" target="_blank">Leaflet.js</a> (BSD-2) · 
     <a href="https://www.openstreetmap.org" target="_blank">OpenStreetMap</a> (ODbL)<br>
-    © 2026 Delivery SOS · San Pedro Sula, HN · <a href="https://wa.me/50487371300" target="_blank">+504 8737-1300</a>
+    © 2026 DeliverySoS · <a href="https://wa.me/50487371300" target="_blank">+504 8737-1300</a>
   </div>
 
 </div>
@@ -816,6 +883,46 @@
 <!-- TOAST -->
 <div class="toast" id="toast"></div>
 
+<div class="agenda-access-modal" id="agenda-access-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-access-title">
+  <form class="agenda-access-card" onsubmit="validarAccesoAgenda(event)">
+    <h2 id="agenda-access-title">Acceso a Agenda</h2>
+    <p>Ingresa tu PIN para continuar al módulo de Agenda.</p>
+    <div class="input-wrap">
+      <label for="agenda-access-pin">PIN</label>
+      <input id="agenda-access-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" required>
+    </div>
+    <div class="agenda-access-error" id="agenda-access-error" role="alert"></div>
+    <div class="agenda-access-actions">
+      <button type="button" class="agenda-access-button secondary" onclick="cerrarAccesoAgenda()">Cancelar</button>
+      <button type="submit" class="agenda-access-button">Continuar</button>
+    </div>
+    <button type="button" class="agenda-access-button secondary" style="width:100%;margin-top:8px" onclick="mostrarCambioPinAgenda()">Cambiar PIN</button>
+  </form>
+</div>
+
+<div class="agenda-access-modal" id="agenda-change-pin-modal" role="dialog" aria-modal="true" aria-labelledby="agenda-change-pin-title">
+  <form class="agenda-access-card" onsubmit="cambiarPinAgenda(event)">
+    <h2 id="agenda-change-pin-title">Cambiar PIN de Agenda</h2>
+    <div class="input-wrap">
+      <label for="agenda-current-pin">PIN actual</label>
+      <input id="agenda-current-pin" type="password" inputmode="numeric" autocomplete="current-password" maxlength="12" required>
+    </div>
+    <div class="input-wrap">
+      <label for="agenda-new-pin">Nuevo PIN (4 a 12 dígitos)</label>
+      <input id="agenda-new-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="12" pattern="[0-9]{4,12}" required>
+    </div>
+    <div class="input-wrap">
+      <label for="agenda-confirm-pin">Confirmar nuevo PIN</label>
+      <input id="agenda-confirm-pin" type="password" inputmode="numeric" autocomplete="new-password" minlength="4" maxlength="12" pattern="[0-9]{4,12}" required>
+    </div>
+    <div class="agenda-access-error" id="agenda-change-pin-error" role="alert"></div>
+    <div class="agenda-access-actions">
+      <button type="button" class="agenda-access-button secondary" onclick="cerrarCambioPinAgenda()">Cancelar</button>
+      <button type="submit" class="agenda-access-button">Guardar PIN</button>
+    </div>
+  </form>
+</div>
+
 <!-- SCRIPTS -->
 <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
 <script src="https://unpkg.com/leaflet-control-geocoder/dist/Control.Geocoder.js"></script>
@@ -828,6 +935,10 @@
 
 // ── CONSTANTES DE NEGOCIO ───────────────────────────────────
 const WA_NUM = "50487371300";
+const AGENDA_PIN_STORAGE_KEY = "deliverySOS.agenda.pin.v1";
+const AGENDA_PIN_DEFAULT = "7777";
+const AGENDA_MODULE_URL = "./modulos/moto-taxi/index.html";
+let agendaNavigationPending = false;
 
 // Tarifas por rango de km (competitivo SPS, 2026)
 const TARIFA_MENSAJERIA = {
@@ -867,6 +978,7 @@ let cotizacionActual = null;
 
 // ── INIT ────────────────────────────────────────────────────
 window.onload = function () {
+  detectarUbicacionVisitante();
   initMap();
   renderStops();
 };
@@ -882,7 +994,7 @@ function initMap() {
   // Geocoder de búsqueda de direcciones (MIT)
   geocoder = L.Control.geocoder({
     defaultMarkGeocode: false,
-    placeholder: 'Buscar colonia o negocio en SPS...',
+    placeholder: 'Buscar colonia o negocio...',
     suggestMinLength: 3,
     geocoder: L.Control.Geocoder.nominatim({
       geocodingQueryParams: {
@@ -1162,7 +1274,7 @@ function cotizar() {
 
     desglose = [
       { icon:'🛵', name:`Moto Taxi (${kmEntrega.toFixed(1)} km)`, val:`L. ${base}` },
-      p2 > 0 ? { icon:'👩', name:'2ª pasajera', val:`L. ${p2}` } : null,
+      p2 > 0 ? { icon:'👥', name:'2º pasajero', val:`L. ${p2}` } : null,
       extras.lluvia  ? { icon:'🌧️', name:'Lluvia', val:`L. ${extras.lluvia}` } : null,
       extras.noche   ? { icon:'🌙', name:'Nocturno', val:`L. ${extras.noche}` } : null,
       extras.feriado ? { icon:'🗓️', name:'Feriado', val:`L. ${extras.feriado}` } : null,
@@ -1261,7 +1373,7 @@ function confirmarPedido() {
 
   const svcNombres = {
     mensajeria: '📦 Mensajería / Envío',
-    mototaxi:   '🛵 Moto Taxi (Servicio Mujer)',
+    mototaxi:   '🛵 Moto Taxi',
     tramites:   '📋 Trámites y Gestiones'
   };
 
@@ -1302,6 +1414,149 @@ _Cotizado vía Cotízame · Delivery SOS SPS_`;
   window.open(`https://api.whatsapp.com/send?phone=${WA_NUM}&text=${encodeURIComponent(msg)}`, '_blank');
 
   showToast('✅ ¡Abriendo WhatsApp!');
+}
+
+// ── ACCESO PROTEGIDO AL MÓDULO DE AGENDA ────────────────────
+function abrirAccesoAgenda(event) {
+  event.preventDefault();
+  agendaNavigationPending = true;
+  document.getElementById('agenda-access-pin').value = '';
+  document.getElementById('agenda-access-error').classList.remove('show');
+  document.getElementById('agenda-access-modal').classList.add('active');
+  document.getElementById('agenda-access-pin').focus();
+  return false;
+}
+
+function obtenerPinDeAgenda() {
+  try {
+    let pin = localStorage.getItem(AGENDA_PIN_STORAGE_KEY);
+    if (pin === null) {
+      pin = AGENDA_PIN_DEFAULT;
+      localStorage.setItem(AGENDA_PIN_STORAGE_KEY, pin);
+    }
+    return pin;
+  } catch (error) {
+    mostrarErrorAccesoAgenda('agenda-access-error', 'No fue posible acceder al almacenamiento local para validar el PIN.');
+    return null;
+  }
+}
+
+function validarAccesoAgenda(event) {
+  event.preventDefault();
+  const pin = obtenerPinDeAgenda();
+  if (pin === null) return;
+  if (document.getElementById('agenda-access-pin').value !== pin) {
+    mostrarErrorAccesoAgenda('agenda-access-error', 'PIN incorrecto. Acceso a Agenda bloqueado.');
+    return;
+  }
+  if (!agendaNavigationPending) return;
+  window.location.assign(AGENDA_MODULE_URL);
+}
+
+function mostrarCambioPinAgenda() {
+  document.getElementById('agenda-current-pin').value = '';
+  document.getElementById('agenda-new-pin').value = '';
+  document.getElementById('agenda-confirm-pin').value = '';
+  document.getElementById('agenda-change-pin-error').classList.remove('show');
+  document.getElementById('agenda-access-modal').classList.remove('active');
+  document.getElementById('agenda-change-pin-modal').classList.add('active');
+  document.getElementById('agenda-current-pin').focus();
+}
+
+function cambiarPinAgenda(event) {
+  event.preventDefault();
+  const pinActual = obtenerPinDeAgenda();
+  if (pinActual === null) {
+    mostrarErrorAccesoAgenda('agenda-change-pin-error', 'No se pudo validar el PIN actual.');
+    return;
+  }
+  if (document.getElementById('agenda-current-pin').value !== pinActual) {
+    mostrarErrorAccesoAgenda('agenda-change-pin-error', 'PIN actual incorrecto. No se realizaron cambios.');
+    return;
+  }
+  const nuevoPin = document.getElementById('agenda-new-pin').value;
+  if (!/^[0-9]{4,12}$/.test(nuevoPin)) {
+    mostrarErrorAccesoAgenda('agenda-change-pin-error', 'El nuevo PIN debe tener entre 4 y 12 dígitos.');
+    return;
+  }
+  if (nuevoPin !== document.getElementById('agenda-confirm-pin').value) {
+    mostrarErrorAccesoAgenda('agenda-change-pin-error', 'La confirmación del nuevo PIN no coincide.');
+    return;
+  }
+  try {
+    localStorage.setItem(AGENDA_PIN_STORAGE_KEY, nuevoPin);
+  } catch (error) {
+    mostrarErrorAccesoAgenda('agenda-change-pin-error', 'No fue posible guardar el PIN en el almacenamiento local.');
+    return;
+  }
+  document.getElementById('agenda-change-pin-modal').classList.remove('active');
+  document.getElementById('agenda-access-modal').classList.add('active');
+  document.getElementById('agenda-access-error').classList.remove('show');
+  document.getElementById('agenda-access-pin').value = '';
+  document.getElementById('agenda-access-pin').focus();
+  showToast('PIN de Agenda actualizado.');
+}
+
+function cerrarCambioPinAgenda() {
+  document.getElementById('agenda-change-pin-modal').classList.remove('active');
+  document.getElementById('agenda-access-modal').classList.add('active');
+}
+
+function cerrarAccesoAgenda() {
+  agendaNavigationPending = false;
+  document.getElementById('agenda-access-modal').classList.remove('active');
+}
+
+function mostrarErrorAccesoAgenda(id, mensaje) {
+  const error = document.getElementById(id);
+  error.textContent = mensaje;
+  error.classList.add('show');
+}
+
+// ── UBICACIÓN DEL VISITANTE ─────────────────────────────────
+function detectarUbicacionVisitante() {
+  const etiqueta = document.getElementById('visitor-location');
+  const textoUbicacion = etiqueta.querySelector('.visitor-location-text');
+  const banderaUbicacion = etiqueta.querySelector('.visitor-location-flag');
+  const mostrarUbicacionRespaldo = () => {
+    textoUbicacion.textContent = 'San Pedro Sula, Honduras, C.A.';
+    banderaUbicacion.textContent = '🇭🇳';
+    etiqueta.hidden = false;
+  };
+  if (!navigator.geolocation) return;
+  navigator.geolocation.getCurrentPosition(async posicion => {
+    try {
+      const parametros = new URLSearchParams({
+        format: 'jsonv2',
+        lat: posicion.coords.latitude.toFixed(2),
+        lon: posicion.coords.longitude.toFixed(2),
+        zoom: '10',
+        'accept-language': navigator.language || 'es'
+      });
+      const respuesta = await fetch(`https://nominatim.openstreetmap.org/reverse?${parametros}`);
+      if (!respuesta.ok) throw new Error(`Geocodificación falló (${respuesta.status}).`);
+      const datos = await respuesta.json();
+      const direccion = datos.address || {};
+      const ciudad = direccion.city || direccion.town || direccion.village || direccion.municipality || direccion.county;
+      const pais = direccion.country;
+      if (!ciudad && !pais) {
+        mostrarUbicacionRespaldo();
+        return;
+      }
+      const codigoPais = String(direccion.country_code || '').toUpperCase();
+      const bandera = /^[A-Z]{2}$/.test(codigoPais)
+        ? String.fromCodePoint(...[...codigoPais].map(letra => 127397 + letra.charCodeAt(0)))
+        : '';
+      const ubicacion = [ciudad, pais].filter(Boolean).join(', ');
+      textoUbicacion.textContent = ubicacion;
+      banderaUbicacion.textContent = bandera;
+    } catch (error) {
+      console.error('No se pudo obtener el nombre de la ubicación.', error);
+      mostrarUbicacionRespaldo();
+    }
+  }, () => {
+    mostrarUbicacionRespaldo();
+  }, { enableHighAccuracy: false, timeout: 10000, maximumAge: 300000 });
 }
 
 // ── HELPERS UI ──────────────────────────────────────────────

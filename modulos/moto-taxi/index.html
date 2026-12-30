@@ -73,11 +73,11 @@
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex space-x-8 overflow-x-auto">
             <button onclick="switchTab('calendar')" id="nav-calendar" class="py-4 px-1 border-b-2 font-medium text-sm flex items-center space-x-2 border-brand-500 text-brand-600 transition whitespace-nowrap">
                 <i class="fa-solid fa-calendar-days text-base"></i>
-                <span>Calendario & Viajes</span>
+                <span>Calendario & Servicios</span>
             </button>
             <button onclick="switchTab('passengers')" id="nav-passengers" class="py-4 px-1 border-b-2 font-medium text-sm flex items-center space-x-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 transition whitespace-nowrap">
                 <i class="fa-solid fa-users text-base"></i>
-                <span>Pasajeros (CRUD)</span>
+                <span>Clientes frecuentes</span>
             </button>
             <button onclick="switchTab('finances')" id="nav-finances" class="py-4 px-1 border-b-2 font-medium text-sm flex items-center space-x-2 border-transparent text-gray-500 hover:text-gray-700 hover:border-gray-300 transition whitespace-nowrap">
                 <i class="fa-solid fa-wallet text-base"></i>
@@ -107,7 +107,7 @@
                 <div class="flex items-center space-x-3">
                     <button onclick="openTripModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow transition flex items-center space-x-2">
                         <i class="fa-solid fa-plus"></i>
-                        <span>Nuevo Viaje</span>
+                        <span>Nuevo Servicio</span>
                     </button>
                 </div>
             </div>
@@ -138,11 +138,11 @@
                     <span class="absolute inset-y-0 left-0 pl-3 flex items-center pointer-events-none text-gray-400">
                         <i class="fa-solid fa-search"></i>
                     </span>
-                    <input type="text" id="passenger-search" oninput="renderPassengers()" placeholder="Buscar pasajero por nombre o teléfono (8 dígitos)..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
+                    <input type="text" id="passenger-search" oninput="renderPassengers()" placeholder="Buscar cliente frecuente por nombre o teléfono (8 dígitos)..." class="w-full pl-10 pr-4 py-2 bg-gray-50 border border-gray-200 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-brand-500 focus:bg-white transition">
                 </div>
                 <button onclick="openPassengerModal()" class="bg-brand-600 hover:bg-brand-700 text-white px-4 py-2 rounded-xl text-sm font-semibold shadow-sm hover:shadow transition flex items-center justify-center space-x-2">
                     <i class="fa-solid fa-user-plus"></i>
-                    <span>Nuevo Pasajero</span>
+                    <span>Nuevo Cliente</span>
                 </button>
             </div>
 
@@ -185,9 +185,9 @@
                             </div>
                         </div>
                         <div>
-                            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Pasajero / Estado de Cuenta</label>
+                            <label class="block text-xs font-semibold text-gray-500 uppercase mb-1">Cliente frecuente / Estado de cuenta</label>
                             <select id="finance-passenger-filter" onchange="renderFinances()" class="bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm font-medium focus:outline-none focus:ring-2 focus:ring-brand-500">
-                                <option value="all">-- Todos los Pasajeros --</option>
+                                <option value="all">-- Todos los clientes frecuentes --</option>
                                 <!-- Populated dynamically -->
                             </select>
                         </div>
@@ -256,7 +256,7 @@
                                 <tr class="bg-gray-100 text-gray-600 text-xs uppercase tracking-wider font-semibold border-b border-gray-200">
                                     <th class="p-3">Fecha</th>
                                     <th class="p-3 text-center">Día</th>
-                                    <th class="p-3">Pasajero</th>
+                                    <th class="p-3">Cliente</th>
                                     <th class="p-3">Ruta</th>
                                     <th class="p-3 text-right">Tarifa Base (L)</th>
                                     <th class="p-3 text-right">Extras (L)</th>
@@ -292,7 +292,7 @@
                     <input type="date" id="trip-date" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
                 </div>
                 <div>
-                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Pasajero</label>
+                    <label class="block text-xs font-semibold text-gray-600 uppercase mb-1">Cliente frecuente</label>
                     <select id="trip-passenger" onchange="onPassengerSelectChange()" required class="w-full bg-gray-50 border border-gray-200 rounded-xl px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-brand-500">
                         <!-- Populated -->
                     </select>
@@ -376,7 +376,7 @@
     <div id="passenger-modal" class="fixed inset-0 bg-black/50 z-50 flex items-center justify-center p-4 hidden">
         <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl space-y-6 animate-scale">
             <div class="flex items-center justify-between border-b border-gray-100 pb-4">
-                <h3 id="passenger-modal-title" class="text-lg font-bold text-gray-900">Nuevo Pasajero</h3>
+                <h3 id="passenger-modal-title" class="text-lg font-bold text-gray-900">Nuevo Cliente frecuente</h3>
                 <button onclick="closePassengerModal()" class="text-gray-400 hover:text-gray-600 p-1">
                     <i class="fa-solid fa-xmark text-lg"></i>
                 </button>
@@ -412,7 +412,7 @@
                 </div>
                 <div class="flex justify-end space-x-3 pt-4 border-t border-gray-100">
                     <button type="button" onclick="closePassengerModal()" class="px-4 py-2 bg-gray-100 hover:bg-gray-200 text-gray-700 rounded-xl text-sm font-semibold transition">Cancelar</button>
-                    <button type="submit" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold shadow transition">Guardar Pasajero</button>
+                    <button type="submit" class="px-5 py-2 bg-brand-600 hover:bg-brand-700 text-white rounded-xl text-sm font-semibold shadow transition">Guardar Cliente</button>
                 </div>
             </form>
         </div>
@@ -428,7 +428,7 @@
                 </button>
             </div>
             <div class="space-y-4">
-                <p class="text-xs text-gray-600">Exporta una copia de seguridad de tus pasajeros y viajes en formato JSON, o restaura tus datos desde un archivo anterior.</p>
+                <p class="text-xs text-gray-600">Exporta una copia de seguridad de tus clientes frecuentes y servicios en formato JSON, o restaura tus datos desde un archivo anterior.</p>
                 <div class="flex space-x-3">
                     <button onclick="exportData()" class="flex-1 bg-gray-900 hover:bg-gray-800 text-white py-2.5 rounded-xl text-sm font-semibold shadow transition flex items-center justify-center space-x-2">
                         <i class="fa-solid fa-download"></i>
@@ -703,7 +703,7 @@
             if (!isOtherMonth && dateStr) {
                 const dayTrips = state.trips.filter(t => t.date === dateStr);
                 dayTrips.forEach(trip => {
-                    const passenger = state.passengers.find(p => p.id === trip.passengerId) || { name: 'Pasajero Desconocido' };
+                    const passenger = state.passengers.find(p => p.id === trip.passengerId) || { name: 'Cliente no registrado' };
                     const tripCard = document.createElement('div');
                     
                     let statusBg = 'bg-blue-50 border-blue-200 text-blue-800'; // Agendado
@@ -747,7 +747,7 @@
             document.getElementById('trip-status').value = 'Pendiente';
 
             const select = document.getElementById('trip-passenger');
-            select.innerHTML = '<option value="">Seleccione un pasajero...</option>';
+            select.innerHTML = '<option value="">Seleccione un cliente frecuente...</option>';
             state.passengers.forEach(p => {
                 select.innerHTML += `<option value="${p.id}">${p.name} (${p.origin} ➔ ${p.destination})</option>`;
             });
@@ -884,10 +884,10 @@
             const trip = state.trips.find(t => t.id === tripId);
             if (!trip) return;
 
-            const passenger = state.passengers.find(p => p.id === trip.passengerId) || { name: 'Pasajero' };
+            const passenger = state.passengers.find(p => p.id === trip.passengerId) || { name: 'Cliente' };
 
             document.getElementById('adj-trip-id').value = trip.id;
-            document.getElementById('adj-trip-info').innerText = `Pasajero: ${passenger.name}\nFecha: ${trip.date} (${trip.shift})\nRuta: ${trip.origin} ➔ ${trip.destination}\nTarifa Base: L ${trip.rate}`;
+            document.getElementById('adj-trip-info').innerText = `Cliente: ${passenger.name}\nFecha: ${trip.date} (${trip.shift})\nRuta: ${trip.origin} ➔ ${trip.destination}\nTarifa Base: L ${trip.rate}`;
             document.getElementById('adj-amount').value = trip.extraCharges || '';
             document.getElementById('adj-reason').value = trip.extraReason || '';
 
@@ -929,7 +929,7 @@
             );
 
             if (filtered.length === 0) {
-                container.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No se encontraron pasajeros registrados.</div>`;
+                container.innerHTML = `<div class="col-span-full text-center py-12 text-gray-400">No se encontraron clientes frecuentes registrados.</div>`;
                 return;
             }
 
@@ -980,7 +980,7 @@
         function openPassengerModal() {
             document.getElementById('passenger-form').reset();
             document.getElementById('pass-id').value = '';
-            document.getElementById('passenger-modal-title').innerText = 'Nuevo Pasajero';
+            document.getElementById('passenger-modal-title').innerText = 'Nuevo Cliente frecuente';
             document.getElementById('passenger-modal').classList.remove('hidden');
         }
 
@@ -1017,7 +1017,7 @@
                     p.rate = rate;
                     p.notes = notes;
                 }
-                showToast('Pasajero actualizado');
+                showToast('Cliente actualizado');
             } else {
                 const newPassenger = {
                     id: 'pass_' + Math.random().toString(36).substr(2, 9),
@@ -1029,7 +1029,7 @@
                     notes
                 };
                 state.passengers.push(newPassenger);
-                showToast('Pasajero registrado con éxito');
+                showToast('Cliente registrado con éxito');
             }
 
             saveToStorage();
@@ -1042,7 +1042,7 @@
             if (!p) return;
 
             openPassengerModal();
-            document.getElementById('passenger-modal-title').innerText = 'Editar Pasajero';
+            document.getElementById('passenger-modal-title').innerText = 'Editar Cliente frecuente';
             document.getElementById('pass-id').value = p.id;
             document.getElementById('pass-name').value = p.name;
             document.getElementById('pass-phone').value = p.phone || '';
@@ -1053,11 +1053,11 @@
         }
 
         function deletePassenger(id) {
-            if (confirm('¿Está seguro de eliminar este pasajero? Sus viajes programados se mantendrán pero perderán la referencia.')) {
+            if (confirm('¿Está seguro de eliminar este cliente? Sus servicios programados se mantendrán pero perderán la referencia.')) {
                 state.passengers = state.passengers.filter(item => item.id !== id);
                 saveToStorage();
                 renderCurrentTab();
-                showToast('Pasajero eliminado');
+                showToast('Cliente eliminado');
             }
         }
 
@@ -1086,7 +1086,7 @@
         function updateFinancePassengerSelect() {
             const select = document.getElementById('finance-passenger-filter');
             const currentVal = select.value;
-            select.innerHTML = '<option value="all">-- Todos los Pasajeros --</option>';
+            select.innerHTML = '<option value="all">-- Todos los clientes frecuentes --</option>';
             state.passengers.forEach(p => {
                 select.innerHTML += `<option value="${p.id}">${p.name}</option>`;
             });
@@ -1191,7 +1191,7 @@
             } else {
                 trips.sort((a, b) => a.date.localeCompare(b.date));
                 trips.forEach(trip => {
-                    const passenger = state.passengers.find(p => p.id === trip.passengerId) || { name: 'Pasajero Eliminado' };
+                    const passenger = state.passengers.find(p => p.id === trip.passengerId) || { name: 'Cliente eliminado' };
                     const base = Number(trip.rate || 0);
                     const extra = Number(trip.extraCharges || 0);
                     const total = base + extra;
@@ -1295,7 +1295,7 @@
             const trips = getFilteredTrips();
 
             let text = `*ESTADO DE CUENTA - ⚡ Delivery S.O.S*\n`;
-            text += `Pasajero: *${passenger.name}*\n`;
+            text += `Cliente: *${passenger.name}*\n`;
             text += `Período: *${periodLabel}*\n\n`;
             text += `*Desglose de Viajes:*\n`;
 
@@ -1341,7 +1341,7 @@
         function sendAccountWhatsApp() {
             const data = generateAccountStatementText();
             if (!data || !data.passenger) {
-                alert('Por favor seleccione un pasajero específico para enviar su estado de cuenta.');
+                alert('Por favor seleccione un cliente específico para enviar su estado de cuenta.');
                 return;
             }
             const waUrl = getWhatsAppLink(data.passenger.phone, data.text);
@@ -1351,7 +1351,7 @@
         function copyAccountText() {
             const data = generateAccountStatementText();
             if (!data || !data.text) {
-                alert('Por favor seleccione un pasajero específico para copiar su cuenta.');
+                alert('Por favor seleccione un cliente específico para copiar su cuenta.');
                 return;
             }
             navigator.clipboard.writeText(data.text).then(() => {
